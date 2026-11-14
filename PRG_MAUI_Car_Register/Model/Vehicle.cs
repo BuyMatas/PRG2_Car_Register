@@ -7,17 +7,18 @@ namespace PRG_MAUI_Car_Register
     public class Vehicle
     {
         // Medlemsvariabler
-        public enum Type { Bil, MC, Lastbil };
-        private Type vehicleType;
+        private string vehicleType;
         private string registrationNumber = string.Empty;
         private string manufacturer = string.Empty;
         private string model = string.Empty;
 
         // Konstruktor (en metod med samma namn som klassen, som returnerar ett objekt)
-        public Vehicle(Type vehicleType) // en konstruktor kan, men måste inte, ta parametrar
+        public Vehicle(string vehicleType, string registrationNumber, string model, string manufacturer) // en konstruktor kan, men måste inte, ta parametrar
         {
-            if(vehicleType == Type.Bil)
-            this.vehicleType = vehicleType;
+            VehicleType = vehicleType;
+            RegistrationNumber = registrationNumber;
+            Model = model;
+            Manufacturer = manufacturer;
         }
 
         // Get-Set för att hålla variablerna privata, och för att validera inkommande värden från UI (user interface, användargränssnittet)
@@ -46,14 +47,16 @@ namespace PRG_MAUI_Car_Register
             }
         }
 
-        // Fordonstyp tas in från dropdown-menyn, och behöver därför inte valideras
-        public Type VehicleType
+
+
+        public string VehicleType
         {
             get { return vehicleType; }
             set { this.vehicleType = value; }
         }
 
-        //TODO Tillverkare ska valideras, sparas i objektet och visas i UI
+
+
         public string Model
         {
             get { return model; }
@@ -94,7 +97,8 @@ namespace PRG_MAUI_Car_Register
             }
         }
 
-        //TODO Modell ska valideras, sparas i objektet och visas i UI
+
+
         public string Manufacturer
         {
             get { return manufacturer; }
@@ -123,6 +127,9 @@ namespace PRG_MAUI_Car_Register
                     }
                 }
         }
+
+
+
 
         //TODO Lägg till möjligheten att spara realistisk årsmodell, validera, spara och visa i objektet och visas i UI. Tips: Regex.IsMatch()
 

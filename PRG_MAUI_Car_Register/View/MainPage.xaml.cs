@@ -1,4 +1,5 @@
-﻿namespace PRG_MAUI_Car_Register.View
+﻿using PRG_MAUI_Car_Register.Model;
+namespace PRG_MAUI_Car_Register.View
 {
     public partial class MainPage : ContentPage
     {
@@ -14,11 +15,23 @@
         {
             try
             {
-                Vehicle vehicle = new Vehicle((Vehicle.Type)pickerType.SelectedIndex);
-
-                vehicle.RegistrationNumber = entryRegistrationNumber.Text; ;
-                vehicle.Manufacturer = entryManufacturer.Text;
-                vehicle.Model = entryModel.Text;
+                string RegistrationNumber = entryRegistrationNumber.Text; ;
+                string Manufacturer = entryManufacturer.Text;
+                string Model = entryModel.Text;
+                string VehicleType = pickerType.SelectedItem.ToString();
+                Vehicle vehicle = null;
+                if (VehicleType == "Bil")
+                {
+                    vehicle = new Car(RegistrationNumber, Manufacturer, Model, VehicleType);
+                }
+                if (VehicleType == "MC")
+                {
+                    vehicle = new Motorcycle(RegistrationNumber, Manufacturer, Model, VehicleType);
+                }
+                if (VehicleType == "Lastbil")
+                {
+                    vehicle = new Truck(RegistrationNumber, Manufacturer, Model, VehicleType);
+                }
 
                 vehicleList.Add(vehicle);
                 listViewVehicles.ItemsSource = null;
@@ -43,15 +56,15 @@
 
             if (radioCar.IsChecked)
             {
-                filteredList = vehicleList.Where(v => v.VehicleType == Vehicle.Type.Bil).ToList();
+                filteredList = vehicleList.Where(v => v.VehicleType == "Bil").ToList();
             }
             else if (radioMC.IsChecked)
             {
-                filteredList = vehicleList.Where(v => v.VehicleType == Vehicle.Type.MC).ToList();
+                filteredList = vehicleList.Where(v => v.VehicleType == "MC").ToList();
             }
             else if (radioTruck.IsChecked)
             {
-                filteredList = vehicleList.Where(v => v.VehicleType == Vehicle.Type.Lastbil).ToList();
+                filteredList = vehicleList.Where(v => v.VehicleType == "Lastbil").ToList();
             }
             else
             {
