@@ -4,16 +4,14 @@ using System.Text.RegularExpressions;
 
 namespace PRG_MAUI_Car_Register
 {
-    public class Vehicle
+    abstract public class Vehicle
     {
-        // Medlemsvariabler
         private string vehicleType;
         private string registrationNumber = string.Empty;
         private string manufacturer = string.Empty;
         private string model = string.Empty;
 
-        // Konstruktor (en metod med samma namn som klassen, som returnerar ett objekt)
-        public Vehicle(string vehicleType, string registrationNumber, string model, string manufacturer) // en konstruktor kan, men måste inte, ta parametrar
+        public Vehicle(string vehicleType, string registrationNumber, string model, string manufacturer)
         {
             VehicleType = vehicleType;
             RegistrationNumber = registrationNumber;
@@ -21,57 +19,56 @@ namespace PRG_MAUI_Car_Register
             Manufacturer = manufacturer;
         }
 
-        // Get-Set för att hålla variablerna privata, och för att validera inkommande värden från UI (user interface, användargränssnittet)
         public string RegistrationNumber
         {
-            get { return registrationNumber; }
-
+            get 
+            { 
+                return registrationNumber; 
+            }
             set
             {
                 Regex registration = new Regex(@"^[a-zA-Z]{3}[0-9]{2}[a-zA-ZZ0-9]$");
+                Match match = registration.Match(value);
 
-                if (!String.IsNullOrWhiteSpace(value))
+                if (!match.Success)
                 {
-                    Match match = registration.Match(value);
-                    if (!match.Success)
-                    {
-                        throw new ArgumentException("Ett registreringsnummer måste bestå av exakt 6 tecken, med tre bokstäver följt av två siffror och en siffra eller bokstav. Inga speciella tecken.");
-                    }
+                    throw new ArgumentException("Ett registreringsnummer måste bestå av exakt 6 tecken, med tre bokstäver följt av två siffror och en siffra eller bokstav. Inga speciella tecken.");
                 }
                 else
                 {
-                    throw new ArgumentException("Ett registreringsnummer måste bestå av exakt 6 tecken, med tre bokstäver följt av två siffror och en siffra eller bokstav.");
+                    registrationNumber = value.ToUpper();
                 }
-
-                registrationNumber = value.ToUpper();
             }
         }
 
-
-
         public string VehicleType
         {
-            get { return vehicleType; }
-            set { this.vehicleType = value; }
+            get 
+            { 
+                return vehicleType; 
+            }
+            set 
+            { 
+                this.vehicleType = value;
+            }
         }
-
-
 
         public string Model
         {
-            get { return model; }
+            get 
+            { 
+                return model; 
+            }
             set 
             {
-
-                if (!String.IsNullOrWhiteSpace(value))
-                {
+                
                     string yeardate = DateTime.Now.Year.ToString(); 
                     Regex model = new Regex(@"^[1-2][0-9]{3}$");
                     Match match = model.Match(value);
 
                     if (!match.Success)
                     {
-                        throw new ArgumentException("Vänligen bara siffror för året modelen var gjord, eller ändra årtusende");
+                        throw new ArgumentException("Vänligen bara siffror för års modelen, eller ändra årtusende");
                     }
 
                     int year = int.Parse(value);
@@ -86,12 +83,8 @@ namespace PRG_MAUI_Car_Register
                     {
                         throw new ArgumentException("Det finns igen bil skapat efter dagens år. Efter i år är omöjligt, försök igen.");
                     }
-
-                }
-                else
-                {
-                    throw new ArgumentException("Du måste skriva in bil modell");
-                }
+                
+                
 
                 this.model = value; 
             }
@@ -127,11 +120,6 @@ namespace PRG_MAUI_Car_Register
                     }
                 }
         }
-
-
-
-
-        //TODO Lägg till möjligheten att spara realistisk årsmodell, validera, spara och visa i objektet och visas i UI. Tips: Regex.IsMatch()
 
 
         //TODO Modifiera overriden på ToString() så att allt visas som önskat i UIs listBox
