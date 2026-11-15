@@ -1,14 +1,15 @@
 ﻿using PRG_MAUI_Car_Register.Model;
+using System.Collections.ObjectModel;
 namespace PRG_MAUI_Car_Register.View
 {
     public partial class MainPage : ContentPage
     {
-        List<Vehicle> vehicleList = new List<Vehicle>();
-
+        private ObservableCollection<Vehicle> vehicles = new ObservableCollection<Vehicle>();
         public MainPage()
         {
             InitializeComponent();
             pickerType.SelectedIndex = 0;
+            listViewVehicles.ItemsSource = vehicles;
         }
 
         private void OnRegisterClicked(object sender, EventArgs e)
@@ -33,9 +34,7 @@ namespace PRG_MAUI_Car_Register.View
                     vehicle = new Truck(RegistrationNumber, Manufacturer, Model, VehicleType);
                 }
 
-                vehicleList.Add(vehicle);
-                listViewVehicles.ItemsSource = null;
-                listViewVehicles.ItemsSource = vehicleList;
+                vehicles.Add(vehicle);
 
                 ClearTextFields();
             }
@@ -56,23 +55,23 @@ namespace PRG_MAUI_Car_Register.View
 
             if (radioCar.IsChecked)
             {
-                filteredList = vehicleList.Where(v => v.VehicleType == "Bil").ToList();
+                filteredList = vehicles.Where(v => v.VehicleType == "Bil").ToList();
             }
             else if (radioMC.IsChecked)
             {
-                filteredList = vehicleList.Where(v => v.VehicleType == "MC").ToList();
+                filteredList = vehicles.Where(v => v.VehicleType == "MC").ToList();
             }
             else if (radioTruck.IsChecked)
             {
-                filteredList = vehicleList.Where(v => v.VehicleType == "Lastbil").ToList();
+                filteredList = vehicles.Where(v => v.VehicleType == "Lastbil").ToList();
             }
             else
             {
                 // Om "Alla" är vald, visa hela listan
-                filteredList = vehicleList;
+               // filteredList = vehicles;
             }
 
-            listViewVehicles.ItemsSource = filteredList;
+            //listViewVehicles.ItemsSource = filteredList;
         }
 
         private void OnSearchClicked(object sender, EventArgs e)
@@ -85,7 +84,7 @@ namespace PRG_MAUI_Car_Register.View
                 return;
             }
 
-            var foundVehicle = vehicleList.FirstOrDefault(v => v.RegistrationNumber?.ToLower() == searchTerm);
+            var foundVehicle = vehicles.FirstOrDefault(v => v.RegistrationNumber?.ToLower() == searchTerm);
 
             if (foundVehicle != null)
             {

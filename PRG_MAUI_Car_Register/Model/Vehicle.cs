@@ -61,31 +61,27 @@ namespace PRG_MAUI_Car_Register
             }
             set 
             {
-                
-                    string yeardate = DateTime.Now.Year.ToString(); 
-                    Regex model = new Regex(@"^[1-2][0-9]{3}$");
-                    Match match = model.Match(value);
+                string yeardate = DateTime.Now.Year.ToString(); 
+                Regex model = new Regex(@"^[1-2][0-9]{3}$");
+                Match match = model.Match(value);
 
-                    if (!match.Success)
-                    {
-                        throw new ArgumentException("Vänligen bara siffror för års modelen, eller ändra årtusende");
-                    }
+                if (!match.Success)
+                {
+                    throw new ArgumentException("Vänligen bara siffror för års modelen, eller ändra årtusende");
+                }
 
-                    int year = int.Parse(value);
-                    int date = int.Parse(yeardate);
+                int year = int.Parse(value);
+                int date = int.Parse(yeardate);
                     
-                    if (year < 1876)
-                    {
-                        throw new ArgumentException("Första bilen var skapat 1876. Innan det är omöjligt, försök igen.");
-                    }
+                if (year < 1876)
+                {
+                    throw new ArgumentException("Första bilen var skapat 1876. Innan det är omöjligt, försök igen.");
+                }
 
-                    if (year > date)
-                    {
-                        throw new ArgumentException("Det finns igen bil skapat efter dagens år. Efter i år är omöjligt, försök igen.");
-                    }
-                
-                
-
+                if (year > date)
+                {
+                    throw new ArgumentException("Det finns igen bil skapat efter dagens år. Efter i år är omöjligt, försök igen.");
+                }            
                 this.model = value; 
             }
         }
@@ -94,38 +90,46 @@ namespace PRG_MAUI_Car_Register
 
         public string Manufacturer
         {
-            get { return manufacturer; }
-            set {
-                    if (!String.IsNullOrWhiteSpace(value))
+            get 
+            { 
+                return manufacturer; 
+            }
+            set 
+            {
+                if (!String.IsNullOrWhiteSpace(value))
+                {
+                    for (int i = 0; i < value.Length; i++)
                     {
-                        for (int i = 0; i < value.Length; i++)
+                        if (char.IsLetterOrDigit(value[i]))
                         {
-                            if (char.IsLetterOrDigit(value[i]))
+                            if (char.IsNumber(value[i]))
                             {
-                                if (char.IsNumber(value[i]))
-                                {
-                                    throw new ArgumentException("Inget bilföretag har en siffra is sig. Vänligen använd bara bokstäver");
-                                }
-                            }
-                            else
-                            {
-                                throw new ArgumentException("Det kan bara vara Bokstäver för tillverkare, inga special tecken.");
+                                throw new ArgumentException("Inget bilföretag har en siffra is sig. Vänligen använd bara bokstäver");
                             }
                         }
-                        this.manufacturer = value;
+                        else
+                        {
+                            throw new ArgumentException("Det kan bara vara Bokstäver för tillverkare, inga special tecken.");
+                        }
                     }
-                    else
-                    {
-                        throw new ArgumentException("Du måste fylla i vilket företag har skapat bilen.");
-                    }
+                    this.manufacturer = value;
                 }
+                else
+                {
+                    throw new ArgumentException("Du måste fylla i vilket företag har skapat bilen.");
+                }
+            }
         }
-
 
         //TODO Modifiera overriden på ToString() så att allt visas som önskat i UIs listBox
         public override string ToString()
         {
             return this.registrationNumber + "\t" + this.vehicleType + "\t" + this.manufacturer + "\t" + this.model;
+        }
+
+        public string VehicleInfo
+        {
+            get { return ToString(); }
         }
     }
 }
