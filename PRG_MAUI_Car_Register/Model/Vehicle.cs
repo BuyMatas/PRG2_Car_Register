@@ -28,6 +28,11 @@ namespace PRG_MAUI_Car_Register
             set
             {
                 Regex registration = new Regex(@"^[a-zA-Z]{3}[0-9]{2}[a-zA-ZZ0-9]$");
+                if (string.IsNullOrEmpty(value)) 
+                {
+                    throw new ArgumentException("Ett registreringsnummer måste bestå av exakt 6 tecken, med tre bokstäver följt av två siffror och en siffra eller bokstav. Inga speciella tecken.");
+                }
+
                 Match match = registration.Match(value);
 
                 if (!match.Success)
@@ -125,11 +130,6 @@ namespace PRG_MAUI_Car_Register
         public override string ToString()
         {
             return this.registrationNumber + "\t" + this.vehicleType + "\t" + this.manufacturer + "\t" + this.model;
-        }
-
-        public string VehicleInfo
-        {
-            get { return ToString(); }
         }
     }
 }

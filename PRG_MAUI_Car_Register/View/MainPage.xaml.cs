@@ -1,18 +1,18 @@
 ﻿using PRG_MAUI_Car_Register.Model;
 using System.Collections.ObjectModel;
+using PRG_MAUI_Car_Register.ViewModel;
+
 namespace PRG_MAUI_Car_Register.View
 {
     public partial class MainPage : ContentPage
     {
-        private ObservableCollection<Vehicle> vehicles = new ObservableCollection<Vehicle>();
         public MainPage()
         {
             InitializeComponent();
-            pickerType.SelectedIndex = 0;
-            listViewVehicles.ItemsSource = vehicles;
+            BindingContext = new ICViewModel();
         }
 
-        private void OnRegisterClicked(object sender, EventArgs e)
+        /* private void OnRegisterClicked(object sender, EventArgs e)
         {
             try
             {
@@ -38,15 +38,18 @@ namespace PRG_MAUI_Car_Register.View
 
                 ClearTextFields();
             }
+        
 
             // här "fångas" eventuella felmeddelanden från Vehicle
             catch (ArgumentException ex)
             {
                 DisplayAlert("Fel", ex.Message, "OK");
             }
-        }
 
-        private void OnRadioCheckedChanged(object sender, CheckedChangedEventArgs e)
+        }
+        */
+
+        /* private void OnRadioCheckedChanged(object sender, CheckedChangedEventArgs e)
         {
             if (e.Value != true) return;
 
@@ -106,5 +109,6 @@ namespace PRG_MAUI_Car_Register.View
             entryManufacturer.Text = string.Empty;
             entryModel.Text = string.Empty;
         }
+      */
     }
 }
