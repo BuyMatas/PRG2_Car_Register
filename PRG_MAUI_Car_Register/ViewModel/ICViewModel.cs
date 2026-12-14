@@ -18,25 +18,32 @@ namespace PRG_MAUI_Car_Register.ViewModel
             buttonRegister = new Command(() => AddVehicle());
         }
 
-        public void AddVehicle()
+        public async Task AddVehicle()
         {
-            if (pickerType == "Bil")
+            try
             {
-                CarViewModel CarVM = new CarViewModel();
-                Vehicle car = CarVM.AddCar(entryRegistrationNumber, entryManufacturer, entryModel, pickerType);
-                Vehicles.Add(car);
+                if (pickerType == "Bil")
+                {
+                    CarViewModel CarVM = new CarViewModel();
+                    Vehicle car = CarVM.AddCar(entryRegistrationNumber, entryManufacturer, entryModel, pickerType);
+                    Vehicles.Add(car);
+                }
+                if (pickerType == "Lastbil")
+                {
+                    TruckViewModel TruckVM = new TruckViewModel();
+                    Vehicle Truck = TruckVM.AddTruck(entryRegistrationNumber, entryManufacturer, entryModel, pickerType);
+                    Vehicles.Add(Truck);
+                }
+                if (pickerType == "MC")
+                {
+                    MCViewModel MCVM = new MCViewModel();
+                    Vehicle Motorcycle = MCVM.AddMC(entryRegistrationNumber, entryManufacturer, entryModel, pickerType);
+                    Vehicles.Add(Motorcycle);
+                }
             }
-            if (pickerType == "Lastbil")
+            catch (ArgumentException ex)
             {
-                TruckViewModel TruckVM = new TruckViewModel();
-                Vehicle Truck = TruckVM.AddTruck(entryRegistrationNumber, entryManufacturer, entryModel, pickerType);
-                Vehicles.Add(Truck);
-            }
-            if (pickerType == "MC")
-            {
-                MCViewModel MCVM = new MCViewModel();
-                Vehicle Motorcycle = MCVM.AddMC(entryRegistrationNumber, entryManufacturer, entryModel, pickerType);
-                Vehicles.Add(Motorcycle);
+                await Shell.Current.DisplayAlertAsync("Fel", ex.Message, "OK");
             }
         }
     }

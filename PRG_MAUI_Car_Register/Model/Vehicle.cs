@@ -109,7 +109,7 @@ namespace PRG_MAUI_Car_Register
                         {
                             if (char.IsNumber(value[i]))
                             {
-                                throw new ArgumentException("Inget bilföretag har en siffra is sig. Vänligen använd bara bokstäver");
+                                throw new ArgumentException("Inget bilföretag har en siffra i sig. Vänligen använd bara bokstäver");
                             }
                         }
                         else

@@ -46,8 +46,8 @@ namespace PRG_MAUI_Car_Register.View
                 DisplayAlert("Fel", ex.Message, "OK");
             }
 
-        }
-        */
+        } */
+        
 
         /* private void OnRadioCheckedChanged(object sender, CheckedChangedEventArgs e)
         {
